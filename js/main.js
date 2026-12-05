@@ -40,6 +40,16 @@ themeBtn.addEventListener("click", toggleTheme);
 //   between "light" and "dark", change its text, and update aria-pressed.
 
 // PART C: CARDS FROM THE ARRAY
+// Returns a price label based on the item's price.
+function priceLabel(price) {
+  if (price === 0) {
+    return "Free";
+  } else if (price < 5) {
+    return "Under $5";
+  } else {
+    return "$" + price;
+  }
+}
 // - priceLabel(price): "Free" if 0, "Under $5" if less than 5, else "$" + price.
 // - cardHTML(item): returns the HTML for one card
 //   (col-12 md:col-6 lg:col-4, card h-100, card-body).
@@ -49,3 +59,48 @@ themeBtn.addEventListener("click", toggleTheme);
 // - Save buttons toggle is-saved, the text Save / Saved and aria-pressed.
 //   #savedCount always shows how many items are saved.
 
+function cardHTML(item) {
+  return `
+    <div class="col-12 col-md-6 col-lg-4">
+      <div class="card h-100">
+        <div class="card-body">
+            <h2 class="h5">${item.title}</h2>
+            <p>${item.category}</p>
+            <p>${priceLabel(item.price)}</p>
+            <button 
+                type="button"
+                class="btn btn-outline-primary save-btn"
+                data-id="${item.id}"
+                aria-pressed="false"
+            >Save</button>
+        </div>
+      </div>
+    </div>
+  `;
+}
+
+const tourList = document.querySelector("#tourList");
+tourList.innerHTML = items.map(cardHTML).join("");
+
+const savedCount = document.querySelector("#savedCount");
+function toggleSave(event) {
+    const button = event.target.closest(".save-btn");
+    if (!button) {
+        return;
+    }
+
+    const card = button.closest(".card");
+    card.classList.toggle("is-saved");
+   
+    if (card.classList.contains("is-saved")) {
+        button.textContent = "Saved";
+        button.setAttribute("aria-pressed", "true");
+    } else {
+        button.textContent = "Save";
+        button.setAttribute("aria-pressed", "false");
+    }
+
+    savedCount.textContent = tourList.querySelectorAll(".is-saved").length;
+}
+
+tourList.addEventListener("click", toggleSave);
