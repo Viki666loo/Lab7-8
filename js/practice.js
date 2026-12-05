@@ -48,11 +48,11 @@ for (const place of places) {
 
 // Task 4: Array of objects
 const menuItems = [
-  {title:"Latte", category:"Drink", price:4.99},
-  {title:"Espresso", category:"Drink", price:3.99},
-  {title:"Cappuccino", category:"Drink", price:4.49},
-  {title:"Muffin", category:"Food", price:2.99},
-  {title:"Bagel", category:"Food", price:1.99}
+  {title:"Latte", category:"Drinks", price:4.99},
+  {title:"Espresso", category:"Drinks", price:3.99},
+  {title:"Cappuccino", category:"Drinks", price:4.49},
+  {title:"Muffin", category:"Snacks", price:2.99},
+  {title:"Bagel", category:"Snacks", price:1.99}
 ];
 
 for (const item of menuItems) {
